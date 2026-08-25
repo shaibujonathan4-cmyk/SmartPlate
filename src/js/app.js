@@ -16,7 +16,7 @@ const state = {
   ingredients: [],
   budget: null,
   currentMeal: null,
-  screen: 'onboarding',
+  screen: 'landing',
 };
 
 function loadProfile() {
@@ -31,6 +31,10 @@ function saveProfile(profile) {
 
 async function init() {
   await loadRuleData();
+  renderScreen(state);
+}
+
+function startOnboarding() {
   const savedProfile = loadProfile();
   if (savedProfile) {
     state.profile = savedProfile;
@@ -110,6 +114,7 @@ function backToHome() {
 
 export const AppController = {
   init,
+  startOnboarding,
   submitProfile,
   editProfile,
   selectMealType,

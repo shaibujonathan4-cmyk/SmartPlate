@@ -9,6 +9,9 @@ const CONDITION_EMOJI = { diabetes: '🩸', hypertension: '❤️', kidney_disea
 export function renderScreen(state, opts = {}) {
   root.innerHTML = '';
   switch (state.screen) {
+    case 'landing':
+      renderLanding(state);
+      break;
     case 'onboarding':
       renderOnboarding(state, opts);
       break;
@@ -28,6 +31,24 @@ function el(tag, className, text) {
   if (className) node.className = className;
   if (text !== undefined) node.textContent = text;
   return node;
+}
+
+function renderLanding(state) {
+  const wrap = el('div', 'screen screen-landing');
+  wrap.appendChild(el('h1', 'title', '🍽️ SmartPlate'));
+  wrap.appendChild(el('p', 'subtitle', 'Tell us what you have and your budget — get a good, balanced meal idea in seconds. Free, and safe for your allergies or health conditions.'));
+
+  const features = el('div', 'landing-features');
+  features.appendChild(el('p', 'landing-feature', '💰 Fits your budget'));
+  features.appendChild(el('p', 'landing-feature', '🥗 Balanced nutrition, checked with real data'));
+  features.appendChild(el('p', 'landing-feature', '🩺 Safe for allergies & health conditions'));
+  wrap.appendChild(features);
+
+  const startBtn = el('button', 'btn btn-primary', '🚀 Get Started');
+  startBtn.addEventListener('click', () => AppController.startOnboarding());
+  wrap.appendChild(startBtn);
+
+  root.appendChild(wrap);
 }
 
 function renderOnboarding(state, opts) {
