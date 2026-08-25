@@ -1,7 +1,7 @@
 // src/js/api.js
 // SmartPlate — calls the backend that talks to the AI meal-generation service
 
-const API_BASE = 'http://localhost:3000/api';
+const API_BASE = 'https://smartplate-hhuf.onrender.com/api';
 
 export async function generateMeal({ mealType, ingredients, budget, conditions }) {
   const response = await fetch(`${API_BASE}/generate-meal`, {
