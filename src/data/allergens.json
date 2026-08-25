@@ -1,0 +1,34 @@
+{
+  "peanuts": {
+    "label": "Peanuts",
+    "excludes": ["peanut", "peanut butter", "groundnut", "groundnut oil", "groundnut paste"]
+  },
+  "tree_nuts": {
+    "label": "Tree nuts",
+    "excludes": ["cashew", "almond", "walnut", "pistachio", "hazelnut", "brazil nut"]
+  },
+  "dairy": {
+    "label": "Dairy / Milk",
+    "excludes": ["milk", "cheese", "butter", "yogurt", "cream", "evaporated milk", "powdered milk"]
+  },
+  "eggs": {
+    "label": "Eggs",
+    "excludes": ["egg", "eggs", "egg yolk", "egg white", "mayonnaise"]
+  },
+  "shellfish": {
+    "label": "Shellfish",
+    "excludes": ["shrimp", "prawn", "crab", "lobster", "periwinkle", "crayfish"]
+  },
+  "fish": {
+    "label": "Fish",
+    "excludes": ["fish", "titus", "mackerel", "tilapia", "sardine", "stockfish", "smoked fish"]
+  },
+  "soy": {
+    "label": "Soy",
+    "excludes": ["soy", "soybean", "soy oil", "soy flour", "tofu"]
+  },
+  "gluten": {
+    "label": "Gluten / Wheat",
+    "excludes": ["wheat", "wheat flour", "bread", "pasta", "semolina", "barley", "rye"]
+  }
+}

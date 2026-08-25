@@ -1,0 +1,31 @@
+{
+  "diabetes": {
+    "label": "Diabetes",
+    "excludes": ["sugar", "white bread", "soft drink", "sweetened juice", "candy", "honey"],
+    "limits": {
+      "sugar_g": 25
+    }
+  },
+  "hypertension": {
+    "label": "Hypertension / High blood pressure",
+    "excludes": ["salt", "seasoning cube", "processed meat", "canned soup", "salted fish"],
+    "limits": {
+      "sodium_mg": 1500
+    }
+  },
+  "kidney_disease": {
+    "label": "Kidney disease",
+    "excludes": ["organ meat", "processed meat", "canned food", "salted fish"],
+    "limits": {
+      "sodium_mg": 1200,
+      "potassium_mg": 2000
+    }
+  },
+  "high_cholesterol": {
+    "label": "High cholesterol",
+    "excludes": ["fried food", "palm oil", "organ meat", "butter", "red meat"],
+    "limits": {
+      "saturated_fat_g": 15
+    }
+  }
+}
