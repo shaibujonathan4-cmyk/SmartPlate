@@ -1,127 +1,26 @@
-import { renderScreen, showLoading, showMeal, showError, showWarning } from './ui.js';
-import {
-  filterSafeIngredients,
-  validateMealAgainstProfile,
-  canGenerateMeal,
-  getUnverifiedWarning,
-  loadRuleData,
-} from './rulesEngine.js';
-import { generateMeal } from './api.js';
+// src/js/api.js
+// SmartPlate — calls the backend that talks to the AI meal-generation service
 
-const STORAGE_KEY = 'smartplate_profile';
+const API_BASE = 'http://localhost:3000/api';
 
-const state = {
-  profile: null,
-  mealType: null,
-  ingredients: [],
-  budget: null,
-  currentMeal: null,
-  screen: 'landing',
-};
+export async function generateMeal({ mealType, ingredients, budget, conditions }) {
+  const response = await fetch(`${API_BASE}/generate-meal`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ mealType, ingredients, budget, conditions }),
+  });
 
-function loadProfile() {
-  const raw = localStorage.getItem(STORAGE_KEY);
-  return raw ? JSON.parse(raw) : null;
-}
-
-function saveProfile(profile) {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(profile));
-  state.profile = profile;
-}
-
-async function init() {
-  await loadRuleData();
-  renderScreen(state);
-}
-
-function startOnboarding() {
-  const savedProfile = loadProfile();
-  if (savedProfile) {
-    state.profile = savedProfile;
-    state.screen = 'home';
-  } else {
-    state.screen = 'onboarding';
-  }
-  renderScreen(state);
-}
-
-function submitProfile({ allergies, conditions }) {
-  saveProfile({ allergies, conditions });
-  state.screen = 'home';
-  renderScreen(state);
-}
-
-function editProfile() {
-  state.screen = 'onboarding';
-  renderScreen(state, { editing: true });
-}
-
-function selectMealType(mealType) {
-  state.mealType = mealType;
-  state.screen = 'input';
-  renderScreen(state);
-}
-
-function submitMealRequest({ ingredients, budget }) {
-  state.ingredients = ingredients || [];
-  state.budget = budget || null;
-  requestMeal();
-}
-
-async function requestMeal() {
-  state.screen = 'result';
-
-  if (!canGenerateMeal(state.profile)) {
-    showWarning(getUnverifiedWarning(state.profile));
-    return;
+  if (!response.ok) {
+    throw new Error(`Meal generation failed with status ${response.status}`);
   }
 
-  showLoading();
+  const data = await response.json();
 
-  try {
-    const safeIngredients = filterSafeIngredients(state.ingredients, state.profile);
-
-    const meal = await generateMeal({
-      mealType: state.mealType,
-      ingredients: safeIngredients,
-      budget: state.budget,
-      conditions: state.profile?.conditions || [],
-    });
-
-    const isSafe = validateMealAgainstProfile(meal, state.profile);
-    if (!isSafe) {
-      showError('Could not generate a safe meal with these constraints. Try adjusting ingredients or budget.');
-      return;
-    }
-
-    state.currentMeal = meal;
-    showMeal(meal);
-  } catch (err) {
-    console.error('SmartPlate: meal generation failed', err);
-    showError('Something went wrong generating your meal. Please try again.');
+  // Expected shape from backend:
+  // { name, estimatedCost, ingredients: [], nutrition: {}, prepNote }
+  if (!data || !data.name || !Array.isArray(data.ingredients)) {
+    throw new Error('Malformed meal response from server');
   }
+
+  return data;
 }
-
-function requestAnotherMeal() {
-  requestMeal();
-}
-
-function backToHome() {
-  state.screen = 'home';
-  state.currentMeal = null;
-  renderScreen(state);
-}
-
-export const AppController = {
-  init,
-  startOnboarding,
-  submitProfile,
-  editProfile,
-  selectMealType,
-  submitMealRequest,
-  requestAnotherMeal,
-  backToHome,
-  getState: () => state,
-};
-
-document.addEventListener('DOMContentLoaded', init);
