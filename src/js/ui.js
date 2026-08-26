@@ -4,7 +4,7 @@ import { getAllergenData, getConditionData } from './rulesEngine.js';
 const root = document.getElementById('app');
 
 const ALLERGY_EMOJI = { peanuts: '🥜', tree_nuts: '🌰', dairy: '🥛', eggs: '🥚', shellfish: '🦐', fish: '🐟', soy: '🌱', gluten: '🌾' };
-const CONDITION_EMOJI = { diabetes: '🩸', hypertension: '❤️', kidney_disease: '🫘', high_cholesterol: '🧈' };
+const CONDITION_EMOJI = { diabetes: '🩸', hypertension: '❤️', kidney_disease: '🫘', high_cholesterol: '🧈', ulcer: '🔥' };
 
 export function renderScreen(state, opts = {}) {
   root.innerHTML = '';
